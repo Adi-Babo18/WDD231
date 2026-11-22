@@ -47,42 +47,10 @@
           <p class="small-title">NOW POPULAR</p>
           <h2>Movies</h2>
         </div>
-        <div class="movie-list">
-          <article class="movie-card" data-genre="action">
-            <img src="https://image.tmdb.org/t/p/w500/oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg" alt="Inception movie poster"/>
-            <div class="movie-card-content">
-              <p class="movie-type">ACTION / SCI-FI</p>
-              <h3>Inception</h3>
-              <p>A thief enters people's dreams to steal information.</p>
-              <a href="movie.html?id=1">
-                Read More →
-              </a>
-            </div>
-          </article>
-          <article class="movie-card" data-genre="action">
-            <img src="https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg" alt="The Batman movie poster"/>
-            <div class="movie-card-content">
-              <p class="movie-type">ACTION / DRAMA</p>
-              <h3>The Batman</h3>
-              <p>Batman investigates a mystery in Gotham City.</p>
-              <a href="movie.html?id=2">
-                Read More →
-              </a>
-            </div>
-          </article>
-          <article class="movie-card" data-genre="comedy">
-            <img src="https://image.tmdb.org/t/p/w500/iuFNMS8U5cb6xfzi51Dbkovj7vM.jpg"alt="Barbie movie poster"/>
-            <div class="movie-card-content">
-              <p class="movie-type">COMEDY / DRAMA</p>
-              <h3>Barbie</h3>
-              <p>Barbie begins a journey of self-discovery.</p>
-              <a href="movie.html?id=3">
-                Read More →
-              </a>
-            </div>
-          </article>
-        </div>
+
+        <div class="movie-list" id="movie-list"></div>
       </section>
+      
       <section id="review-form">
         <div class="section-heading">
           <p class="small-title">SHARE YOUR OPINION</p>
@@ -92,7 +60,6 @@
           <label for="movie-name">Movie name:</label>
           <input type="text" id="movie-name" name="movie-name" required/>
           <label for="rating">Rating:</label>
-
           <select id="rating" name="rating" required>
             <option value="">Choose a rating</option>
             <option value="5">★★★★★ — Excellent</option>

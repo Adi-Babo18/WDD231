@@ -1,36 +1,32 @@
-const movies = {
-  1: {
-    title: "Inception",
-    description:
-      "A thief enters people’s dreams to steal information.",
-  },
+import { fetchMovieDetails } from "./movies.mjs";
 
-  2: {
-    title: "The Batman",
-    description:
-      "Batman investigates a mystery in Gotham City.",
-  },
-
-  3: {
-    title: "Barbie",
-    description:
-      "Barbie begins a journey of self-discovery.",
-  },
-};
-
-const pageURL = new URLSearchParams(window.location.search);
-const movieID = pageURL.get("id");
-const movie = movies[movieID];
+const movieID = new URLSearchParams(
+  window.location.search
+).get("id");
 
 const title = document.querySelector("#movie-title");
 const description = document.querySelector("#movie-description");
 
-if (movie) {
-  title.textContent = movie.title;
-  description.textContent = movie.description;
-} else {
-  title.textContent = "Movie not found";
+async function loadMovieDetails() {
+  try {
+    if (!movieID) {
+      throw new Error("No movie ID provided.");
+    }
 
-  description.textContent =
-    "We could not find information for this movie.";
+    const movie = await fetchMovieDetails(movieID);
+
+    title.textContent = movie.title;
+    description.textContent =
+      movie.overview || "No description available.";
+
+    document.title = `${movie.title} | Reel Talk`;
+  } catch (error) {
+    title.textContent = "Movie not found";
+    description.textContent =
+      "We could not load this movie's information.";
+
+    console.error(error);
+  }
 }
+
+loadMovieDetails();
