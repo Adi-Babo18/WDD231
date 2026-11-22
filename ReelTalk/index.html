@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Reel Talk</title>
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/home.css" />
     <script src="js/main.js" type="module"></script>
   </head>
   <body>
@@ -13,16 +14,22 @@
         <img class="site-logo" src="images/Reel_Talk_Logo.png" alt="Reel Talk logo"/>
         <h1>Reel Talk</h1>
       </div>
-      <button class="menu-button" id="menu-button" aria-expanded="false" aria-controls="main-nav">
-      <span></span>
-      <span></span>
-      <span></span>
-      <span class="visually-hidden">Open menu</span>
+      <button
+        class="menu-button"
+        id="menu-button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Open menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="visually-hidden">Open menu</span>
       </button>
       <nav id="main-nav">
         <a href="index.html">Home</a>
-        <a href="#movies">Movies</a>
-        <a href="#review-form">Add Review</a>
+        <a href="movies.html">Movies</a>
+        <a href="add_review.html">Add Review</a>
       </nav>
     </header>
     <main>
@@ -37,9 +44,6 @@
         <label for="genre">Choose a genre:</label>
         <select id="genre">
           <option value="all">All Movies</option>
-          <option value="action">Action</option>
-          <option value="comedy">Comedy</option>
-          <option value="drama">Drama</option>
         </select>
       </section>
       <section id="movies">

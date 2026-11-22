@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Add Review | Reel Talk</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/movie.css" />
+    <script type="module" src="js/menu.js"></script>
+    <script type="module" src="js/review-page.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <img
+          class="site-logo"
+          src="images/Reel_Talk_Logo.png"
+          alt="Reel Talk logo"
+        />
+        <h1>Reel Talk</h1>
+      </div>
+      <button
+        class="menu-button"
+        id="menu-button"
+        aria-expanded="false"
+        aria-controls="main-nav"
+        aria-label="Open menu"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+        <span class="visually-hidden">Open menu</span>
+      </button>
+      <nav id="main-nav">
+        <a href="index.html">Home</a>
+        <a href="movies.html">Movies</a>
+        <a href="add_review.html">Add Review</a>
+      </nav>
+    </header>
+    <main>
+      <section class="page-intro">
+        <p class="small-title">SHARE YOUR OPINION</p>
+        <h2>Add a Review</h2>
+        <p>
+          Tell other movie fans what you thought about a movie.
+        </p>
+      </section>
+      <section class="review-page-layout">
+        <div class="review-help">
+          <h2>Review Tips</h2>
+          <ul>
+            <li>Be honest about your opinion.</li>
+            <li>Explain what you liked or disliked.</li>
+            <li>Try to write at least a few sentences.</li>
+            <li>Be respectful toward other viewers.</li>
+          </ul>
+        </div>
+        <form id="new-review-form">
+          <label for="movie-name">Movie name:</label>
+          <input
+            type="text"
+            id="movie-name"
+            name="movie-name"
+            required
+          />
+          <label for="rating">Rating:</label>
+          <select id="rating" name="rating" required>
+            <option value="">Choose a rating</option>
+            <option value="5">★★★★★ — Excellent</option>
+            <option value="4">★★★★ — Good</option>
+            <option value="3">★★★ — Okay</option>
+            <option value="2">★★ — Not great</option>
+            <option value="1">★ — Poor</option>
+          </select>
+          <label for="review">Your review:</label>
+          <textarea
+            id="review"
+            name="review"
+            rows="7"
+            minlength="10"
+            required
+            placeholder="Write at least 10 characters..."
+          ></textarea>
+          <button type="submit">Save Review</button>
+          <p id="review-message"></p>
+        </form>
+      </section>
+    </main>
+    <footer>
+      <p>Reel Talk &copy; 2026</p>
+      <p>Movies. Opinions. Conversations.</p>
+    </footer>
+  </body>
+</html>

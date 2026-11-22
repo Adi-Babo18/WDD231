@@ -1,4 +1,5 @@
 import { saveReview } from "./storage.js";
+import "./menu.js";
 import {
   fetchMovies,
   searchMovies,
@@ -10,8 +11,6 @@ const genre = document.querySelector("#genre");
 const movieList = document.querySelector("#movie-list");
 const reviewForm = document.querySelector("#review-form-element");
 const message = document.querySelector("#message");
-const menuButton = document.querySelector("#menu-button");
-const mainNav = document.querySelector("#main-nav");
 
 let movies = [];
 
@@ -121,25 +120,9 @@ function saveUserReview(event) {
   reviewForm.reset();
 }
 
-function toggleMenu() {
-  const menuIsOpen =
-    menuButton.getAttribute("aria-expanded") === "true";
-
-  const newMenuState = !menuIsOpen;
-
-  menuButton.setAttribute("aria-expanded", newMenuState);
-  menuButton.setAttribute(
-    "aria-label",
-    newMenuState ? "Close menu" : "Open menu"
-  );
-
-  mainNav.classList.toggle("show-menu", newMenuState);
-}
-
 search.addEventListener("input", handleSearch);
 genre.addEventListener("change", filterMovies);
 reviewForm.addEventListener("submit", saveUserReview);
-menuButton.addEventListener("click", toggleMenu);
 
 loadMovies();
 loadGenres();

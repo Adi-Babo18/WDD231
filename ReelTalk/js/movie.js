@@ -1,3 +1,4 @@
+import "./menu.js";
 import { fetchMovieDetails } from "./movies.mjs";
 
 const movieID = new URLSearchParams(
