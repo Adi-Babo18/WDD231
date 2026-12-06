@@ -1,0 +1,155 @@
+.visitor-center-page {
+  padding: 1rem;
+}
+.vc-name {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--bs-grey-3);
+  font-family: var(--bs-font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+}
+.vc-name .icon {
+  width: 2rem;
+  height: 2rem;
+  fill: var(--bs-crete);
+}
+.vc-info {
+  margin: 2rem 0;
+}
+.vc-info figure {
+  margin: 1rem 0 2rem;
+}
+.vc-info img {
+  width: 100%;
+  max-height: 400px;
+  object-fit: cover;
+}
+.vc-info figcaption {
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+}
+.vc-info figcaption span {
+  display: block;
+  font-style: italic;
+}
+.vc-info > p {
+  line-height: 1.6;
+}
+.vc-details-list {
+  margin: 2rem 0;
+}
+.vc-details-list details {
+  border: 1px solid var(--bs-grey-3);
+  border-bottom: none;
+}
+.vc-details-list details:last-child {
+  border-bottom: 1px solid var(--bs-grey-3);
+}
+.vc-details-list summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background-color: var(--bs-pampas);
+  cursor: pointer;
+  font-weight: bold;
+  list-style: none;
+}
+.vc-details-list summary::-webkit-details-marker {
+  display: none;
+}
+.vc-details-list summary::after {
+  content: "+";
+  font-size: 1.5rem;
+  font-weight: normal;
+}
+.vc-details-list details[open] summary::after {
+  content: "−";
+}
+.summary-content {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.summary-icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: var(--bs-black);
+}
+.vc-details-list details > div {
+  padding: 1rem;
+}
+.vc-details-list h3 {
+  margin-bottom: 0.25rem;
+  font-size: 1rem;
+}
+.vc-details-list address {
+  margin-bottom: 1rem;
+  font-style: normal;
+}
+.vc-details-list ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+.vc-details-list li {
+  margin-bottom: 0.5rem;
+}
+.vc-contact {
+  margin-bottom: 1rem;
+}
+.vc-contact a {
+  color: var(--bs-chathams-blue-2);
+}
+.vc-gallery {
+  margin: 2rem 0;
+}
+.vc-gallery h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--bs-font-serif);
+  font-size: 1.4rem;
+  font-weight: normal;
+  text-transform: uppercase;
+}
+.vc-gallery h2 .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: var(--bs-black);
+}
+.vc-gallery ul {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+.vc-gallery li {
+  overflow: hidden;
+}
+.vc-gallery img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media screen and (min-width: 630px) {
+  .visitor-center-page {
+    padding: 2rem;
+  }
+  .vc-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+  .vc-info figure {
+    margin: 0;
+  }
+  .vc-gallery ul {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

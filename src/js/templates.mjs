@@ -81,32 +81,19 @@ export function alertTemplate(alert) {
 }
 
 export function visitorCenterTemplate(visitorCenter) {
-  const hours =
-    visitorCenter.operatingHours?.[0]?.description ||
-    "Hours are not currently available.";
-
-  const status =
-    visitorCenter.isOpen === true
-      ? "Currently Open"
-      : visitorCenter.isOpen === false
-      ? "Currently Closed"
-      : "Check current hours";
-
   return `
     <li class="visitor-center">
-      <h3>${visitorCenter.name}</h3>
-      <p>${visitorCenter.description}</p>
+      <h3>
+        <a href="visitor-center.html?id=${visitorCenter.id}">
+          ${visitorCenter.name}
+        </a>
+      </h3>
+      <p>
+        ${visitorCenter.description || "No description available."}
+      </p>
       <p>
         <strong>Directions:</strong>
         ${visitorCenter.directionsInfo || "Directions unavailable."}
-      </p>
-      <p>
-        <strong>Status:</strong>
-        ${status}
-      </p>
-      <p>
-        <strong>Hours:</strong>
-        ${hours}
       </p>
     </li>
   `;
@@ -116,6 +103,136 @@ export function activityTemplate(activity) {
   return `
     <li class="activity">
       ${activity.name}
+    </li>
+  `;
+}
+
+export function iconTemplate(iconName) {
+  return `
+    <svg class="icon" aria-hidden="true">
+      <use href="${spritePath}#${iconName}"></use>
+    </svg>
+  `;
+}
+
+export function vcTitleTemplate(name) {
+  return `
+    ${iconTemplate("ranger-station")}
+    ${name}
+  `;
+}
+
+export function vcInfoTemplate(data) {
+  const image = data.images?.[0];
+
+  const imageHTML = image
+    ? `
+      <figure>
+        <img src="${image.url}" alt="${image.altText || data.name}" />
+        <figcaption>
+          ${image.caption || ""}
+          <span>${image.credit || ""}</span>
+        </figcaption>
+      </figure>
+    `
+    : "";
+
+  return `
+    ${imageHTML}
+    <p>${data.description || "No description available."}</p>
+  `;
+}
+
+export function listTemplate(data, contentTemplate) {
+  const html = (data || []).map(contentTemplate);
+
+  return `<ul>${html.join("")}</ul>`;
+}
+
+function vcAddressTemplate(address) {
+  if (!address) {
+    return "<p>Address information is unavailable.</p>";
+  }
+
+  return `
+    <section class="vc-address">
+      <h3>${address.type} Address</h3>
+
+      <address>
+        ${address.line1 || ""}<br />
+        ${address.city || ""}, 
+        ${address.stateCode || ""} 
+        ${address.postalCode || ""}
+      </address>
+    </section>
+  `;
+}
+
+export function vcAddressesListTemplate(addresses) {
+  const physical = addresses?.find(
+    (address) => address.type === "Physical"
+  );
+
+  const mailing = addresses?.find(
+    (address) => address.type === "Mailing"
+  );
+
+  return `
+    ${vcAddressTemplate(physical)}
+    ${mailing ? vcAddressTemplate(mailing) : ""}
+  `;
+}
+
+export function vcAmenityTemplate(amenity) {
+  return `<li>${amenity}</li>`;
+}
+
+export function vcDirectionsTemplate(directions) {
+  return `
+    <p>${directions || "Directions are unavailable."}</p>
+  `;
+}
+
+export function vcContactsTemplate(contacts) {
+  const email = contacts?.emailAddresses?.[0];
+  const phone = contacts?.phoneNumbers?.find(
+    (number) => number.type === "Voice"
+  );
+
+  return `
+    <section class="vc-contact">
+      <h3>Email Address</h3>
+
+      ${
+        email
+          ? `<a href="mailto:${email.emailAddress}">
+              ${email.emailAddress}
+             </a>`
+          : "<p>Email information is unavailable.</p>"
+      }
+    </section>
+
+    <section class="vc-contact">
+      <h3>Phone Number</h3>
+
+      ${
+        phone
+          ? `<a href="tel:${phone.phoneNumber}">
+              ${phone.phoneNumber}
+             </a>`
+          : "<p>Phone information is unavailable.</p>"
+      }
+    </section>
+  `;
+}
+
+export function vcImageTemplate(image) {
+  return `
+    <li>
+      <img
+        src="${image.url}"
+        alt="${image.altText || "Visitor center image"}"
+      />
     </li>
   `;
 }

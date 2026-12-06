@@ -65,12 +65,43 @@ details > ul {
 .visitor-center h3 {
   margin-top: 0;
 }
+.vistor-center h3 a {
+  color: var(--bs-chathas-blue-2);
+  text-decoration: none;
+}
+.vistor-center h3 a:hover {
+  text-decoration: underline;
+}
 .visitor-center p {
   line-height: 1.5;
 }
 .activity {
   padding: 0.5rem 0;
   border-bottom: 1px solid var(--bs-grey-3);
+}
+.fees-page {
+  padding: 1rem;
+}
+.fees-page h1 {
+  font-family: var(--bs-font-serif);
+  font-size: 2rem;
+  font-weight: normal;
+}
+.fees-section {
+  margin: 2rem 0;
+}
+.fee-card {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--bs-grey-3);
+  background-color: var(--bs-pampas);
+}
+.fee-card h3 {
+  margin-top: 0;
+  color: var(--bs-chathams-blue-2);
+}
+.fee-card p {
+  line-height: 1.5;
 }
 
 @media screen and (min-width: 630px) {
@@ -79,5 +110,8 @@ details > ul {
   }
   .conditions-page section {
     margin: 2rem 0;
+  }
+  .fees-page {
+    padding: 2rem;
   }
 }

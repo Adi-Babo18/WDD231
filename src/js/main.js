@@ -27,14 +27,14 @@ function setParkInfo(images) {
       image: images[1].url,
       description:
         "Learn about the fees and passes that are available.",
-      link: "#",
+      link: "fees.html",
     },
     {
       name: "Visitor Centers",
       image: images[2].url,
       description:
         "Learn about the visitor centers in the park.",
-      link: "#",
+      link: "visitor-center.html",
     },
   ];
 

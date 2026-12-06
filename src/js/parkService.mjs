@@ -47,3 +47,10 @@ export async function getVisitorCenterData(parkCode) {
 
   return visitorData.data;
 }
+export async function getParkVisitorCenterDetails(id) {
+  const visitorData = await getJson(
+    `visitorcenters?id=${id}`
+  );
+
+  return visitorData.data[0];
+}

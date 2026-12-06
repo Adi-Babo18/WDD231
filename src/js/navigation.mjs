@@ -1,8 +1,12 @@
 function mainMenuHandler() {
   const menu = document.querySelector(".global-nav");
   const menuButton = document.querySelector("#global-nav-toggle");
-  menu.classList.toggle("show");
 
+  if (!menu || !menuButton) {
+    return;
+  }
+  
+  menu.classList.toggle("show");
   const menuIsOpen = menu.classList.contains("show");
   menuButton.setAttribute("aria-expanded", menuIsOpen);
   menuButton.setAttribute(

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Visitor Center</title>
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/visitor-center.css" />
+    <script type="module" src="js/visitor-center.js"></script>
+  </head>
+  <body>
+    <p class="disclaimer">
+      This is not a real NPS website. It is an educational exercise. If you
+      landed here by accident, visit
+      <a href="#">the real park website</a>.
+    </p>
+    <div class="skip-links" aria-label="shortcut links" role="navigation">
+      <ul>
+        <li>
+          <a href="#global-nav-toggle">Skip to global NPS navigation</a>
+        </li>
+        <li>
+          <a href="#local-nav">Skip to this park navigation</a>
+        </li>
+        <li>
+          <a href="#main">Skip to the main content</a>
+        </li>
+        <li>
+          <a href="#park-footer">Skip to park information</a>
+        </li>
+      </ul>
+    </div>
+    <header>
+      <section class="global-header">
+        <a href="index.html" class="site-title">
+          <span class="logo" role="presentation"></span>
+          <span>National Park Service</span>
+        </a>
+        <div class="global-header__right">
+          <a class="search-icon" href="#park-footer">
+            <svg class="icon" aria-hidden="true">
+              <use data-icon="search"></use>
+            </svg>
+            <span class="visually-hidden">Search</span>
+          </a>
+          <button
+            id="global-nav-toggle"
+            class="global-nav__toggle"
+            aria-expanded="false"
+            aria-label="Open Menu"
+          >
+            <div class="global-nav__toggle--closed">
+              <svg class="icon" aria-hidden="true">
+                <use data-icon="menu"></use>
+              </svg>
+              <span class="visually-hidden">Open</span>
+              Menu
+            </div>
+            <div class="global-nav__toggle--open">
+              <svg class="icon" aria-hidden="true">
+                <use data-icon="close"></use>
+              </svg>
+              Close
+            </div>
+          </button>
+        </div>
+      </section>
+      <section id="park-header">
+        <div class="hero-banner">
+          <img src="#" alt="Park landscape" />
+          <div class="hero-banner__content"></div>
+        </div>
+        <nav id="local-nav" class="park-nav">
+          <ul>
+            <li>
+              <a href="conditions.html">
+                <span>Info</span>
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="info"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="conditions.html">
+                <span>Alerts</span>
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="alert"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Maps</span>
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="location"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="#">
+                <span>Calendar</span>
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="calendar"></use>
+                </svg>
+              </a>
+            </li>
+            <li>
+              <a href="fees.html">
+                <span>Fees</span>
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="fee-22"></use>
+                </svg>
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </section>
+    </header>
+    <main id="main" class="visitor-center-page">
+      <h1 class="vc-name"></h1>
+      <section class="vc-info"></section>
+      <section class="vc-details-list">
+        <details name="vc-details">
+          <summary>
+            <span class="summary-content">
+              <span class="summary-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="heading-icon_map-pin"></use>
+                </svg>
+              </span>
+              Addresses
+            </span>
+          </summary>
+          <div id="vc-addresses"></div>
+        </details>
+        <details name="vc-details">
+          <summary>
+            <span class="summary-content">
+              <span class="summary-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="directions"></use>
+                </svg>
+              </span>
+              Directions
+            </span>
+          </summary>
+          <div id="vc-directions"></div>
+        </details>
+        <details name="vc-details">
+          <summary>
+            <span class="summary-content">
+              <span class="summary-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="heading-icon_info"></use>
+                </svg>
+              </span>
+              Amenities
+            </span>
+          </summary>
+          <div id="vc-amenities"></div>
+        </details>
+        <details name="vc-details">
+          <summary>
+            <span class="summary-content">
+              <span class="summary-icon">
+                <svg class="icon" aria-hidden="true">
+                  <use data-icon="phone"></use>
+                </svg>
+              </span>
+              Contact Information
+            </span>
+          </summary>
+          <div id="vc-contacts"></div>
+        </details>
+      </section>
+      <section class="vc-gallery">
+        <h2>
+          <svg class="icon" aria-hidden="true">
+            <use data-icon="camera-alt"></use>
+          </svg>
+          Image Gallery
+        </h2>
+        <div id="vc-gallery-list"></div>
+      </section>
+    </main>
+    <footer id="park-footer" class="park-footer"></footer>
+  </body>
+</html>
