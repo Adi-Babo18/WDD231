@@ -51,7 +51,10 @@
           <p class="small-title">NOW POPULAR</p>
           <h2>Movies</h2>
         </div>
-
+        <p id="movie-message" aria-live="polite">
+          Loading movies...
+        </p>
+        <div class="movie-list" id="movie-list"></div>
         <div class="movie-list" id="movie-list"></div>
       </section>
       
@@ -84,6 +87,16 @@
           <button type="submit">Submit Review</button>
           <p id="message"></p>
         </form>
+      </section>
+      <section id="community-reviews">
+        <div class="section-heading">
+          <p class="small-title">WHAT PEOPLE ARE SAYING</p>
+          <h2>Community Reviews</h2>
+        </div>
+        <p id="saved-reviews-message">
+          No reviews have been added yet.
+        </p>
+        <ul id="saved-reviews-list"></ul>
       </section>
     </main>
     <footer>

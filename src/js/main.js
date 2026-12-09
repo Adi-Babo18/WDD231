@@ -34,7 +34,7 @@ function setParkInfo(images) {
       image: images[2].url,
       description:
         "Learn about the visitor centers in the park.",
-      link: "visitor-center.html",
+      link: "conditions.html#visitor-centers",
     },
   ];
 

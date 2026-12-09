@@ -14,6 +14,7 @@ import {
   vcDirectionsTemplate,
   vcContactsTemplate,
   vcImageTemplate,
+  iconTemplate,
 } from "./templates.mjs";
 
 function getParam(param) {
@@ -49,6 +50,15 @@ function displayVisitorCenter(data) {
     listTemplate(data.images, vcImageTemplate);
 }
 
+function displayStaticIcons() {
+  const iconElements = document.querySelectorAll("[data-icon]");
+  iconElements.forEach((element) => {
+    element.innerHTML = iconTemplate(
+      element.dataset.icon
+    );
+  });
+}
+
 async function init() {
   try {
     const parkData = await getParkData();
@@ -62,20 +72,16 @@ async function init() {
       await getParkVisitorCenterDetails(visitorCenterID);
 
     setHeaderFooter(parkData);
+    displayStaticIcons();
     setSvgPaths();
     displayVisitorCenter(visitorCenterData);
+
     document.title =
       `${visitorCenterData.name} | ${parkData.fullName}`;
   } catch (error) {
     console.error(error);
-    document.querySelector(".vc-name").textContent =
-      "Visitor center not found";
 
-    document.querySelector(".vc-info").innerHTML = `
-      <p>
-        We could not load information for this visitor center.
-      </p>
-    `;
+    document.querySelector(".vc-name").textContent = "Vistor Center Not Found";
   }
 }
 

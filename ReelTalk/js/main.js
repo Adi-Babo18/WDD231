@@ -1,4 +1,7 @@
-import { saveReview } from "./storage.js";
+import {
+  saveReview,
+  getReviews,
+} from "./storage.js";
 import "./menu.js";
 import {
   fetchMovies,
@@ -11,6 +14,9 @@ const genre = document.querySelector("#genre");
 const movieList = document.querySelector("#movie-list");
 const reviewForm = document.querySelector("#review-form-element");
 const message = document.querySelector("#message");
+
+const savedReviewsList = document.querySelector("#saved-reviews-list");
+const savedReviewsMessage = document.querySelector("#saved-reviews-message");
 
 let movies = [];
 
@@ -110,6 +116,7 @@ function saveUserReview(event) {
     movie: document.querySelector("#movie-name").value,
     rating: document.querySelector("#rating").value,
     review: document.querySelector("#review").value,
+    date: new Date().toLocaleDateString(),
   };
 
   saveReview(review);
@@ -118,6 +125,45 @@ function saveUserReview(event) {
   message.classList.add("show-message");
 
   reviewForm.reset();
+
+  displaySavedReviews();
+}
+
+function displaySavedReviews() {
+  const reviews = getReviews();
+
+  savedReviewsList.innerHTML = "";
+
+  if (reviews.length === 0) {
+    savedReviewsMessage.textContent =
+      "No reviews have been added yet.";
+
+    return;
+  }
+
+  savedReviewsMessage.textContent = "";
+
+  reviews.forEach((review) => {
+    const reviewItem = document.createElement("li");
+
+    reviewItem.classList.add("saved-review");
+
+    reviewItem.innerHTML = `
+      <h3>${review.movie}</h3>
+
+      <p class="saved-review-rating">
+        ${"★".repeat(Number(review.rating))}
+      </p>
+
+      <p>${review.review}</p>
+
+      <small>
+        Added on ${review.date || "an earlier date"}
+      </small>
+    `;
+
+    savedReviewsList.appendChild(reviewItem);
+  });
 }
 
 search.addEventListener("input", handleSearch);
@@ -126,3 +172,4 @@ reviewForm.addEventListener("submit", saveUserReview);
 
 loadMovies();
 loadGenres();
+displaySavedReviews();

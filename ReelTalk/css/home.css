@@ -32,6 +32,50 @@
   box-shadow: 0 0 15px rgb(255 60 172 / 25%);
 }
 
+#community-reviews {
+  margin: 3rem 0;
+  padding: 1.5rem;
+  background-color: var(--card);
+  border: 1px solid var(--blue);
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgb(53 217 255 / 25%);
+}
+
+#community-reviews h2 {
+  color: var(--blue);
+}
+
+#saved-reviews-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.saved-review {
+  padding: 1rem;
+  border-left: 3px solid var(--pink);
+  background-color: var(--dark-purple);
+}
+
+.saved-review h3 {
+  margin-top: 0;
+  color: var(--yellow);
+}
+
+.saved-review p {
+  color: var(--gray);
+}
+
+.saved-review-rating {
+  color: var(--yellow) !important;
+  letter-spacing: 0.15rem;
+}
+
+.saved-review small {
+  color: var(--gray);
+}
+
 @media screen and (max-width: 700px) {
   .movie-list {
     grid-template-columns: 1fr;

@@ -1,5 +1,6 @@
 const baseUrl = "https://api.themoviedb.org/3";
 const apiKey = import.meta.env.VITE_MOVIE_API_KEY;
+console.log("API key loaded:", Boolean(apiKey));
 
 export async function fetchMovies() {
   const response = await fetch(
