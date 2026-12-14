@@ -84,7 +84,7 @@ export function visitorCenterTemplate(visitorCenter) {
   return `
     <li class="visitor-center">
       <h3>
-        <a href="visitor_center.html?id=${visitorCenter.id}">
+        <a href="visitor-center.html?id=${visitorCenter.id}">
           ${visitorCenter.name}
         </a>
       </h3>
