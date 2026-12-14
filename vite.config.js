@@ -14,6 +14,11 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, "src/index.html"),
         conditions: resolve(__dirname, "src/conditions.html"),
+        fees: resolve(__dirname, "src/fees.html"),
+        visitor_center: resolve(
+          __dirname,
+          "src/visitor-center.html"
+        ),
       },
     },
   },
